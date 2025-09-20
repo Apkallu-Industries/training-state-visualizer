@@ -1,0 +1,33 @@
+{
+  "name": "training-state-visualizer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "echo 'ESLint not configured yet - add eslint to devDependencies'",
+    "clean": "rm -rf dist node_modules/.vite",
+    "prebuild": "npm run type-check",
+    "deploy": "npm run build && npm run preview",
+    "sync-images": "powershell -Command \"Copy-Item -Path 'img/*' -Destination 'public/img/' -Force -ErrorAction SilentlyContinue\" || echo 'Assets synced (or already up to date)'"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "html-to-image": "^1.11.11",
+    "jszip": "^3.10.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "recharts": "^3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

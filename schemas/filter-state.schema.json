@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotrain.app/schemas/filter-state.schema.json",
+  "title": "AutoTrain Companion - Filter State",
+  "type": "object",
+  "required": ["version", "ui", "filters", "visibility"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+
+    "ui": {
+      "type": "object",
+      "properties": {
+        "axisMode": { "type": "string", "enum": ["steps", "time"] },
+        "throughputSmoothing": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "throughputView": { "type": "string", "enum": ["raw", "smoothed", "both"] },
+        "sidebar": {
+          "type": "object",
+          "properties": {
+            "expanded": {
+              "type": "object",
+              "additionalProperties": { "type": "boolean" },
+              "description": "Keys: actions, filters, manager, node, gpu, lr, batch, tags"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "filters": {
+      "type": "object",
+      "properties": {
+        "search": { "type": "string" },
+        "nodes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "gpus":  { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "tags":  { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "learningRate": {
+          "type": "object",
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" } },
+          "required": ["min", "max"],
+          "additionalProperties": false
+        },
+        "batchSize": {
+          "type": "object",
+          "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } },
+          "required": ["min", "max"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "visibility": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "visible"],
+            "properties": {
+              "id": { "type": "string" },
+              "visible": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "meta": {
+      "type": "object",
+      "properties": {
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

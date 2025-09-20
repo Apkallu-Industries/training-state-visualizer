@@ -1,0 +1,5 @@
+{
+  "name": "Training State Visualizer",
+  "description": "An application to read and visualize the contents of a trainer_state.json file from a machine learning training run, showing key metrics and progress charts.",
+  "requestFramePermissions": []
+}
